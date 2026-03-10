@@ -1,0 +1,44 @@
+/* NOVAS CORES (substitua no CSS) */
+:root {
+    --azul-santo: #2A5C8A;    /* azul médio da logo */
+    --amarelo-santo: #F4C542; /* amarelo dourado */
+    --branco: #FFFFFF;
+}
+
+/* Aba ativa (antes marrom) */
+.tab-btn.active {
+    background: var(--azul-santo);
+    color: white;
+    box-shadow: 0 4px 10px rgba(42, 92, 138, 0.3);
+}
+
+/* Preços (antes verde/marrom) */
+.item-price, .drink-price {
+    background: #FFF3E0;
+    color: var(--azul-santo);
+    border: 1px solid var(--amarelo-santo);
+}
+
+/* Detalhes especiais */
+.santo-note {
+    background: var(--azul-santo);
+    color: white;
+    border: 2px solid var(--amarelo-santo);
+}
+
+.qr-invite {
+    background: var(--azul-santo);
+    border: 2px solid var(--amarelo-santo);
+}
+
+/* Borda inferior decorativa */
+.container::after {
+    background: linear-gradient(90deg, var(--azul-santo), var(--amarelo-santo), var(--azul-santo));
+}
+
+/* Ícones e pequenos detalhes */
+.category-icon {
+    background: #FFF0D0;
+    color: var(--azul-santo);
+    border: 1px solid var(--amarelo-santo);
+}

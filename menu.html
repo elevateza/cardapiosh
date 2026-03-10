@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Santo Hostel • Cardápio Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Times New Roman', 'Segoe UI', serif;
+        }
+
+        :root {
+            --azul-santo: #2A5C8A;
+            --amarelo-santo: #F4C542;
+            --fundo-claro: #f2e9de;
+            --papel: #fffcf7;
+        }
+
+        body {
+            background: var(--fundo-claro);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: var(--papel);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(42,92,138,0.1);
+            padding: 30px 24px;
+            border: 1px solid #d4b28c;
+            position: relative;
+        }
+
+        /* Espaço para a logo */
+        .brand {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .brand img {
+            max-width: 200px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+        .brand-placeholder {
+            width: 180px;
+            height: 80px;
+            background: #e6d5c0;
+            margin: 0 auto;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--azul-santo);
+            border: 2px dashed var(--azul-santo);
+        }
+
+        .subhead {
+            text-align: center;
+            margin: 10px 0 25px;
+            padding: 12px;
+            background: rgba(244,197,66,0.1);
+            border-radius: 60px;
+            border: 1px solid var(--amarelo-santo);
+            font-style: italic;
+        }
+
+        /* Abas */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            background: #f1e3d7;
+            padding: 6px;
+            border-radius: 50px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 14px 5px;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            color: #3e2c1c;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--azul-santo);
+            color: white;
+        }
+
+        .menu-section { display: none; }
+        .menu-section.active { display: block; }
+
+        .menu-category {
+            margin-bottom: 35px;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3e2c1c;
+            border-bottom: 2px solid var(--amarelo-santo);
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .category-icon {
+            font-size: 1.8rem;
+            margin-right: 12px;
+            background: #FFF0D0;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--amarelo-santo);
+            color: var(--azul-santo);
+        }
+
+        /* ===== ITEM PADRÃO (SEM IMAGEM) ===== */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2cfbc;
+        }
+        .item-name {
+            font-weight: 600;
+            color: #2e241d;
+            font-size: 1.2rem;
+        }
+        .item-desc {
+            font-size: 0.9rem;
+            color: #7f6a58;
+            font-style: italic;
+        }
+        .item-price {
+            font-weight: 700;
+            color: var(--azul-santo);
+            background: #FFF3E0;
+            padding: 5px 15px;
+            border-radius: 40px;
+            border: 1px solid var(--amarelo-santo);
+        }
+
+        /* ===== PREPARAÇÃO PARA FUTURAS IMAGENS ===== */
+        /* Quando quiser adicionar foto a um item, use a classe .with-image e ative o display do bloco de imagem */
+        .item.with-image {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .item-image-placeholder {
+            display: none; /* OCULTO POR PADRÃO - mude para 'block' quando tiver a foto */
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #f0e0d0;
+        }
+        .item-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .item-content {
+            flex: 1;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        /* Para drinks (que já têm um card especial) */
+        .drink-item.with-image {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Estilo para drinks (mantido) */
+        .drink-item {
+            background: #fdf7f2;
+            border-radius: 16px;
+            padding: 12px;
+            border-left: 4px solid var(--azul-santo);
+            margin-bottom: 16px;
+        }
+        .drink-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .drink-name {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .drink-price {
+            font-weight: 700;
+            color: var(--azul-santo);
+            background: #FFF3E0;
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 1px solid var(--amarelo-santo);
+        }
+        .drink-desc {
+            font-size: 0.95rem;
+            color: #6f5a44;
+            font-style: italic;
+            padding-left: 8px;
+            border-left: 2px dotted var(--amarelo-santo);
+        }
+
+        .santo-note {
+            background: var(--azul-santo);
+            color: white;
+            padding: 18px;
+            border-radius: 24px;
+            margin: 30px 0 15px;
+            text-align: center;
+            border: 2px solid var(--amarelo-santo);
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 2px solid var(--amarelo-santo);
+            padding-top: 25px;
+        }
+        .qr-invite {
+            background: var(--azul-santo);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 2px solid var(--amarelo-santo);
+            font-weight: 600;
+        }
+        .hostel-signature {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: #6f5a44;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 400px) {
+            .container { padding: 20px 16px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- LOGO -->
+        <div class="brand">
+            <!-- Substitua pelo caminho da sua logo -->
+            <img src="src/export.svg" alt="Santo Hostel">
+            
+        </div>
+
+        <div class="subhead">✦ O encontro do acolhimento com o sabor ✦</div>
+
+        <!-- Abas -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tabFood">COMIDA</button>
+            <button class="tab-btn" id="tabDrinks">DRINKS</button>
+            <button class="tab-btn" id="tabBreakfast">CAFÉ</button>
+        </div>
+
+        <!-- SEÇÃO COMIDA -->
+        <div id="foodSection" class="menu-section active">
+            <!-- Santo Burguer (já preparado para imagem) -->
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🍔</span> Santo Burguer</div>
+                <!-- Exemplo de item com classe "with-image" - quando ativar a imagem, coloque a URL e mude o display da .item-image-placeholder para block -->
+                <div class="item with-image">
+                    <div class="item-image-placeholder">
+                        <!-- <img src="foto-burger.jpg" alt="Burger"> -->
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Burger artesanal</span>
+                            <span class="item-price">R$37</span>
+                        </div>
+                        <div class="item-desc">100% fraldinha, alface, tomate, picles, cebola roxa, bacon e maionese da casa no pão (acompanha fritas)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Porções (itens sem imagem por enquanto) -->
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🍟</span> Porções</div>
+                <div class="item"><span class="item-name">Fritas</span><span class="item-price">R$25</span></div>
+                <div class="item"><span class="item-name">Fritas especial</span><span class="item-price">R$35</span></div>
+                <div class="item"><span class="item-name">Fritas e calabresa</span><span class="item-price">R$38</span></div>
+                <div class="item"><span class="item-name">Calabresa acebolada</span><span class="item-price">R$35</span></div>
+                <div class="item"><span class="item-name">Pastelzinho</span><span class="item-price">R$35</span></div>
+            </div>
+
+            <!-- Açaí -->
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🍨</span> Açaí</div>
+                <div class="item">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">500ml</span>
+                            <span class="item-price">R$28</span>
+                        </div>
+                        <div class="item-desc">Banana, Mel e Granola</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sucos -->
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🥤</span> Sucos</div>
+                <div class="item"><span class="item-name">Açaí</span><span class="item-price">R$15</span></div>
+                <div class="item"><span class="item-name">Açaí c/ laranja</span><span class="item-price">R$15</span></div>
+                <div class="item"><span class="item-name">Laranja</span><span class="item-price">R$12</span></div>
+                <div class="item"><span class="item-name">Limonada</span><span class="item-price">R$10</span></div>
+                <div class="item"><span class="item-name">Açaí c/ leite</span><span class="item-price">R$15</span></div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DRINKS -->
+        <div id="drinksSection" class="menu-section">
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🍸</span> Drinks Autorais</div>
+                
+                <!-- Dreams com possível imagem futura -->
+                <div class="drink-item with-image">
+                    <div class="item-image-placeholder" style="display: none;">
+                        <!-- <img src="dreams.jpg" alt="Dreams"> -->
+                    </div>
+                    <div style="flex:1">
+                        <div class="drink-header">
+                            <span class="drink-name">✨ Dreams</span>
+                            <span class="drink-price">R$25</span>
+                        </div>
+                        <div class="drink-desc">Maracujá, limão e morango</div>
+                    </div>
+                </div>
+
+                <div class="drink-item with-image">
+                    <div class="item-image-placeholder" style="display: none;">
+                        <!-- <img src="straw-ginger.jpg" alt="Straw Ginger"> -->
+                    </div>
+                    <div style="flex:1">
+                        <div class="drink-header">
+                            <span class="drink-name">🍓 Straw Ginger</span>
+                            <span class="drink-price">R$25</span>
+                        </div>
+                        <div class="drink-desc">Gengibre, licor, morango e limão</div>
+                    </div>
+                </div>
+
+                <div class="drink-item with-image">
+                    <div class="item-image-placeholder" style="display: none;">
+                        <!-- <img src="jorge-amado.jpg" alt="Jorge Amado"> -->
+                    </div>
+                    <div style="flex:1">
+                        <div class="drink-header">
+                            <span class="drink-name">📚 Jorge Amado</span>
+                            <span class="drink-price">R$25</span>
+                        </div>
+                        <div class="drink-desc">Drink especial com a cara da Bahia</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caipirinhas, Cervejas, etc (mantidos iguais) -->
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🍋</span> Caipirinhas</div>
+                <div class="drink-item" style="border-left-color: #4c7a4c;">
+                    <div class="drink-header">
+                        <span class="drink-name">Com Vodka</span>
+                        <span class="drink-price">R$20</span>
+                    </div>
+                    <div class="drink-desc">Limão / Citrus / Maracujá</div>
+                </div>
+                <div class="drink-item" style="border-left-color: #b68b40;">
+                    <div class="drink-header">
+                        <span class="drink-name">Com Cachaça</span>
+                        <span class="drink-price">R$15</span>
+                    </div>
+                    <div class="drink-desc">Limão / Citrus / Maracujá</div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🍺</span> Cervejas</div>
+                <div class="item"><span class="item-name">Heineken lata</span><span class="item-price">R$14</span></div>
+                <div class="item"><span class="item-name">Heineken 600ml</span><span class="item-price">R$20</span></div>
+                <div class="item"><span class="item-name">Original 600ml</span><span class="item-price">R$16</span></div>
+                <div class="item"><span class="item-name">Spaten lata</span><span class="item-price">R$12</span></div>
+                <div class="item"><span class="item-name">Spaten long neck</span><span class="item-price">R$18</span></div>
+            </div>
+
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🥂</span> Doses</div>
+                <div class="item"><span class="item-name">Cachaça, Gabriela, Vodka</span><span class="item-price">R$10</span></div>
+            </div>
+
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">🧃</span> Outros</div>
+                <div class="item"><span class="item-name">Xeque Mate</span><span class="item-price">R$17</span></div>
+                <div class="item"><span class="item-name">Refrigerante</span><span class="item-price">R$7</span></div>
+                <div class="item"><span class="item-name">Água</span><span class="item-price">R$5</span></div>
+                <div class="item"><span class="item-name">Sinuca (ficha)</span><span class="item-price">R$3</span></div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO CAFÉ DA MANHÃ -->
+        <div id="breakfastSection" class="menu-section">
+            <div class="menu-category">
+                <div class="category-title"><span class="category-icon">☕</span> Café da Manhã</div>
+                <div class="item"><span class="item-name">Pão na chapa</span><span class="item-price">R$5</span></div>
+                <div class="item"><span class="item-name">Ice coffee</span><span class="item-price">R$8</span></div>
+                <div class="item"><span class="item-name">Café coado</span><span class="item-price">R$5</span></div>
+                <div class="item"><span class="item-name">Chocolate gelado</span><span class="item-price">R$5</span></div>
+                <div class="item"><span class="item-name">Pão com ovo</span><span class="item-price">R$7</span></div>
+                <div class="item"><span class="item-name">Misto quente</span><span class="item-price">R$10</span></div>
+                <div class="item"><span class="item-name">Queijo quente</span><span class="item-price">R$10</span></div>
+                <div class="item"><span class="item-name">Americano lanche</span><span class="item-price">R$15</span></div>
+                <div class="item"><span class="item-name">Suco Natural</span><span class="item-price">R$12</span></div>
+            </div>
+        </div>
+
+        <!-- Mensagem e rodapé -->
+        <div class="santo-note">
+            <span>⛪</span> "Aqui você não é só hóspede, é peregrino do sabor"
+        </div>
+
+        <div class="footer">
+            <div class="qr-invite">📲 ESCANEIE O QR CODE</div>
+            <div class="hostel-signature">
+                <span>🕯️ Rio</span> • <span>🕯️ São Paulo</span>
+            </div>
+            <p style="margin-top:16px;">Santo Hostel • Feito com fé</p>
+        </div>
+    </div>
+
+    <script>
+        const tabFood = document.getElementById('tabFood');
+        const tabDrinks = document.getElementById('tabDrinks');
+        const tabBreakfast = document.getElementById('tabBreakfast');
+        const foodSection = document.getElementById('foodSection');
+        const drinksSection = document.getElementById('drinksSection');
+        const breakfastSection = document.getElementById('breakfastSection');
+
+        function activateTab(activeTab, activeSection) {
+            [tabFood, tabDrinks, tabBreakfast].forEach(t => t.classList.remove('active'));
+            [foodSection, drinksSection, breakfastSection].forEach(s => s.classList.remove('active'));
+            activeTab.classList.add('active');
+            activeSection.classList.add('active');
+        }
+
+        tabFood.addEventListener('click', () => activateTab(tabFood, foodSection));
+        tabDrinks.addEventListener('click', () => activateTab(tabDrinks, drinksSection));
+        tabBreakfast.addEventListener('click', () => activateTab(tabBreakfast, breakfastSection));
+    </script>
+</body>
+</html>
